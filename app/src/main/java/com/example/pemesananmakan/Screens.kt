@@ -1576,18 +1576,26 @@ private fun RiwayatTabScreen(vm: OrderViewModel) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            FilledTonalButton(
+            FilledTonalIconButton(
                 onClick = { vm.muatRiwayatAwal() },
                 enabled = !vm.loadingRiwayat,
-                shape = RoundedCornerShape(12.dp)
-            ) {
-                Icon(
-                    imageVector = IconRefresh,
-                    contentDescription = "Refresh",
-                    modifier = Modifier.size(18.dp)
+                colors = IconButtonDefaults.filledTonalIconButtonColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = MaterialTheme.colorScheme.primary
                 )
-                Spacer(Modifier.width(6.dp))
-                Text("Refresh")
+            ) {
+                if (vm.loadingRiwayat) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(18.dp),
+                        strokeWidth = 2.dp,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                } else {
+                    Icon(
+                        imageVector = IconRefresh,
+                        contentDescription = "Muat Ulang Riwayat"
+                    )
+                }
             }
         }
 
@@ -1735,13 +1743,6 @@ private fun RiwayatTabScreen(vm: OrderViewModel) {
                                     text = p.dibuatPada ?: "Waktu tidak tercatat",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-
-                                Text(
-                                    text = formatIdr(p.total()),
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.ExtraBold,
-                                    color = MaterialTheme.colorScheme.primary
                                 )
                             }
                         }
