@@ -1,53 +1,83 @@
 package com.example.pemesananmakan.ui.theme
 
 import android.app.Activity
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+    primary = CulinaryPrimaryDark,
+    onPrimary = CulinaryOnPrimaryDark,
+    primaryContainer = CulinaryPrimaryContainerDark,
+    onPrimaryContainer = CulinaryOnPrimaryContainerDark,
+    secondary = CulinarySecondaryDark,
+    onSecondary = CulinaryOnSecondaryDark,
+    secondaryContainer = CulinarySecondaryContainerDark,
+    onSecondaryContainer = CulinaryOnSecondaryContainerDark,
+    tertiary = CulinaryTertiaryDark,
+    onTertiary = CulinaryOnTertiaryDark,
+    tertiaryContainer = CulinaryTertiaryContainerDark,
+    onTertiaryContainer = CulinaryOnTertiaryContainerDark,
+    background = CulinaryBackgroundDark,
+    onBackground = CulinaryOnBackgroundDark,
+    surface = CulinarySurfaceDark,
+    onSurface = CulinaryOnSurfaceDark,
+    surfaceVariant = CulinarySurfaceVariantDark,
+    onSurfaceVariant = CulinaryOnSurfaceVariantDark,
+    outline = CulinaryOutlineDark,
+    error = Color(0xFFFFB4AB),
+    onError = Color(0xFF690005)
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    primary = CulinaryPrimary,
+    onPrimary = CulinaryOnPrimary,
+    primaryContainer = CulinaryPrimaryContainer,
+    onPrimaryContainer = CulinaryOnPrimaryContainer,
+    secondary = CulinarySecondary,
+    onSecondary = CulinaryOnSecondary,
+    secondaryContainer = CulinarySecondaryContainer,
+    onSecondaryContainer = CulinaryOnSecondaryContainer,
+    tertiary = CulinaryTertiary,
+    onTertiary = CulinaryOnTertiary,
+    tertiaryContainer = CulinaryTertiaryContainer,
+    onTertiaryContainer = CulinaryOnTertiaryContainer,
+    background = CulinaryBackground,
+    onBackground = CulinaryOnBackground,
+    surface = CulinarySurface,
+    onSurface = CulinaryOnSurface,
+    surfaceVariant = CulinarySurfaceVariant,
+    onSurfaceVariant = CulinaryOnSurfaceVariant,
+    outline = CulinaryOutline,
+    error = Color(0xFFBA1A1A),
+    onError = Color(0xFFFFFFFF)
 )
 
 @Composable
 fun PemesananMakanTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    // Dimatikan default agar palet psikologi warna kuliner selalu konsisten di semua perangkat
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
+    val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
 
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
+    val view = LocalView.current
+    if (!view.isInEditMode) {
+        SideEffect {
+            val window = (view.context as? Activity)?.window
+            if (window != null) {
+                window.statusBarColor = colorScheme.background.toArgb()
+                WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !darkTheme
+            }
+        }
     }
 
     MaterialTheme(
